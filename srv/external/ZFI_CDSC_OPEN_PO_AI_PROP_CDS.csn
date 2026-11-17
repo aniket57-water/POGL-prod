@@ -1,0 +1,145 @@
+{
+ "meta": {
+  "creator": "cds-dk 10.0.7"
+ },
+ "$version": "2.0",
+ "definitions": {
+  "ZFI_CDSC_OPEN_PO_AI_PROP_CDS": {
+   "kind": "service",
+   "@cds.external": true,
+   "@m.IsDefaultEntityContainer": "true",
+   "@sap.message.scope.supported": "true",
+   "@sap.supported.formats": "atom json xlsx"
+  },
+  "ZFI_CDSC_OPEN_PO_AI_PROP_CDS.ZFI_CDSC_OPEN_PO_AI_PROP": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "@sap.creatable": "false",
+   "@sap.updatable": "false",
+   "@sap.deletable": "false",
+   "@sap.searchable": "true",
+   "@sap.content.version": "1",
+   "@sap.label": "PO GL AI Proposed",
+   "elements": {
+    "Rundate": {
+     "key": true,
+     "type": "cds.String",
+     "length": 8,
+     "@sap.filter.restriction": "interval",
+     "@sap.required.in.filter": "false",
+     "notNull": true
+    },
+    "CompanyCode": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.filter.restriction": "interval",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Company Code",
+     "notNull": true
+    },
+    "PurchaseOrder": {
+     "key": true,
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.filter.restriction": "interval",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Purchasing Document",
+     "@sap.quickinfo": "Purchasing Document Number",
+     "notNull": true
+    },
+    "PurchaseOrderItem": {
+     "key": true,
+     "type": "cds.String",
+     "length": 5,
+     "@sap.display.format": "NonNegative",
+     "@sap.filter.restriction": "interval",
+     "@sap.required.in.filter": "false",
+     "@sap.label": "Item",
+     "@sap.quickinfo": "Item Number of Purchasing Document",
+     "notNull": true
+    },
+    "PurchaseOrg": {
+     "type": "cds.String",
+     "length": 4,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Purch. Organization",
+     "@sap.quickinfo": "Purchasing Organization"
+    },
+    "ShortText": {
+     "type": "cds.String",
+     "length": 40,
+     "@sap.label": "Short Text"
+    },
+    "ProjectType": {
+     "type": "cds.String",
+     "length": 10
+    },
+    "Ownership": {
+     "type": "cds.String",
+     "length": 25
+    },
+    "LTKeyword": {
+     "type": "cds.String",
+     "length": 20
+    },
+    "Application": {
+     "type": "cds.String",
+     "length": 20
+    },
+    "LicenceType": {
+     "type": "cds.String",
+     "length": 25
+    },
+    "POCurrency": {
+     "type": "cds.String",
+     "length": 5,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "Currency",
+     "@sap.quickinfo": "Currency Key",
+     "@sap.semantics": "currency-code"
+    },
+    "POValue": {
+     "type": "cds.Decimal",
+     "precision": 16,
+     "scale": 3,
+     "@sap.unit": "POCurrency",
+     "@sap.label": "Net Value",
+     "@sap.quickinfo": "Net Value in Document Currency"
+    },
+    "WBSElement": {
+     "type": "cds.String",
+     "length": 24,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "WBS Element",
+     "@sap.quickinfo": "Work Breakdown Structure Element (WBS Element)"
+    },
+    "GLAccount": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "G/L Account",
+     "@sap.quickinfo": "G/L Account Number"
+    },
+    "ProposedGLAccount": {
+     "type": "cds.String",
+     "length": 10,
+     "@sap.display.format": "UpperCase",
+     "@sap.label": "G/L Account",
+     "@sap.quickinfo": "G/L Account Number"
+    },
+    "POCreateDate": {
+     "type": "cds.String",
+     "length": 8
+    },
+    "POChangeDate": {
+     "type": "cds.String",
+     "length": 8
+    }
+   }
+  }
+ }
+}

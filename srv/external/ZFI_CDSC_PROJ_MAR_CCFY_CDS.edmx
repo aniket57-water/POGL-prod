@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx">
+  <edmx:DataServices xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" m:DataServiceVersion="2.0">
+    <Schema Namespace="ZFI_CDSC_PROJ_MAR_CCFY_CDS" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+      <EntityType Name="ZFI_CDSC_PROJ_MAR_CCFYType">
+        <Key><PropertyRef Name="CompanyCode"/></Key>
+        <Property Name="CompanyCode" Type="Edm.String" Nullable="false" MaxLength="4"/>
+        <Property Name="CompanyCodeCurrency" Type="Edm.String" MaxLength="5"/>
+        <Property Name="ChartOfAccounts" Type="Edm.String" MaxLength="4"/>
+        <Property Name="CompanyCodeName" Type="Edm.String" MaxLength="25"/>
+        <Property Name="FiscalYearVariant" Type="Edm.String" MaxLength="2"/>
+        <Property Name="FiscalYearVariantName" Type="Edm.String" MaxLength="30"/>
+        <Property Name="FiscalYearStartMonth" Type="Edm.String" MaxLength="2"/>
+      </EntityType>
+      <EntityContainer Name="ZFI_CDSC_PROJ_MAR_CCFY_CDS_Entities" m:IsDefaultEntityContainer="true">
+        <EntitySet Name="ZFI_CDSC_PROJ_MAR_CCFY" EntityType="ZFI_CDSC_PROJ_MAR_CCFY_CDS.ZFI_CDSC_PROJ_MAR_CCFYType"/>
+      </EntityContainer>
+    </Schema>
+  </edmx:DataServices>
+</edmx:Edmx>

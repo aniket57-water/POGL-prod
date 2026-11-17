@@ -1,0 +1,2 @@
+sap.ui.define(["sap/ui/core/UIComponent","sap/ui/Device","sap/ui/model/json/JSONModel"],function(n,e,i){"use strict";return n.extend("com.ncs.fi.pogl.Component",{metadata:{manifest:"json"},init:function(){n.prototype.init.apply(this,arguments)}})});
+//# sourceMappingURL=Component.js.map

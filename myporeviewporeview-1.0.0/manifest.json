@@ -1,0 +1,83 @@
+{
+    "_version": "1.58.0",
+    "sap.app": {
+        "id": "my.poreview.poreview",
+        "type": "application",
+        "title": "PO Review AI",
+        "description": "AI assisted PO GL/WBS prediction",
+        "applicationVersion": {
+            "version": "1.0.0"
+        },
+        "dataSources": {
+            "mainService": {
+                "uri": "odata/v4/po-review/",
+                "type": "OData",
+                "settings": {
+                    "odataVersion": "4.0"
+                }
+            }
+        },
+        "crossNavigation": {
+            "inbounds": {
+                "poreview-display": {
+                    "semanticObject": "poreview",
+                    "action": "display",
+                    "title": "PO Review AI",
+                    "signature": {
+                        "parameters": {},
+                        "additionalParameters": "allowed"
+                    }
+                }
+            }
+        },
+        "i18n": {
+            "bundleUrl": "i18n/i18n.properties",
+            "supportedLocales": [
+                ""
+            ]
+        }
+    },
+    "sap.cloud": {
+        "public": true,
+        "service": "my.poreview"
+    },
+    "sap.ui": {
+        "technology": "UI5",
+        "deviceTypes": {
+            "desktop": true,
+            "tablet": true,
+            "phone": true
+        }
+    },
+    "sap.ui5": {
+        "rootView": {
+            "viewName": "my.poreview.poreview.view.Main",
+            "type": "XML",
+            "async": true,
+            "id": "mainView"
+        },
+        "dependencies": {
+            "minUI5Version": "1.120.0",
+            "libs": {
+                "sap.m": {},
+                "sap.f": {},
+                "sap.ui.core": {},
+                "sap.ui.layout": {}
+            }
+        },
+        "models": {
+            "": {
+                "dataSource": "mainService",
+                "preload": true,
+                "settings": {
+                    "operationMode": "Server",
+                    "autoExpandSelect": true
+                }
+            },
+            "viewModel": {
+                "type": "sap.ui.model.json.JSONModel"
+            }
+        },
+        "flexBundle": false
+    }
+}

@@ -1,0 +1,96 @@
+{
+	"_version": "1.58.0",
+	"sap.app": {
+		"id": "com.ncs.fi.pogl",
+		"type": "application",
+		"title": "PO Review AI",
+		"description": "AI assisted PO GL/WBS prediction",
+		"applicationVersion": {
+			"version": "1.0.3"
+		},
+		"dataSources": {
+			"mainService": {
+				"uri": "odata/v4/pogl/",
+				"type": "OData",
+				"settings": {
+					"odataVersion": "4.0"
+				}
+			}
+		},
+		"crossNavigation": {
+			"inbounds": {
+				"pogl-display": {
+					"semanticObject": "pogl",
+					"action": "display",
+					"title": "PO Review AI",
+					"subTitle": "AI assisted PO GL/WBS prediction",
+					"icon": "sap-icon://request",
+					"signature": {
+						"parameters": {},
+						"additionalParameters": "allowed"
+					}
+				}
+			}
+		},
+		"i18n": {
+			"bundleUrl": "i18n/i18n.properties",
+			"supportedLocales": [
+				""
+			]
+		}
+	},
+	"sap.cloud": {
+		"public": true,
+		"service": "fipoglui5"
+	},
+	"sap.ui": {
+		"technology": "UI5",
+		"deviceTypes": {
+			"desktop": true,
+			"tablet": true,
+			"phone": true
+		}
+	},
+	"sap.ui5": {
+		"rootView": {
+			"viewName": "com.ncs.fi.pogl.view.Main",
+			"type": "XML",
+			"async": true,
+			"id": "mainView"
+		},
+		"dependencies": {
+			"minUI5Version": "1.120.0",
+			"libs": {
+				"sap.m": {},
+				"sap.f": {},
+				"sap.ui.core": {},
+				"sap.ui.layout": {},
+				"sap.viz": {}
+			}
+		},
+		"models": {
+			"": {
+				"dataSource": "mainService",
+				"preload": true,
+				"settings": {
+					"operationMode": "Server",
+					"autoExpandSelect": true
+				}
+			},
+			"viewModel": {
+				"type": "sap.ui.model.json.JSONModel"
+			}
+		},
+		"resources": {
+			"css": [
+				{
+					"uri": "css/style.css"
+				},
+				{
+					"uri": "css/singtel-ui5.css"
+				}
+			]
+		},
+		"flexBundle": false
+	}
+}

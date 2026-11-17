@@ -1,0 +1,205 @@
+﻿_schema-version: 3.3.0
+ID: fi-pogl-async
+description: PO Review CAP project with Fiori UI
+version: 1.0.0
+
+modules:
+
+  # â”€â”€ BACKEND: CAP OData Service â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  - name: fi-pogl-async-srv
+    type: nodejs
+    path: gen/srv
+    requires:
+      - name: ml-api
+      - name: fi-pogl-async-dest
+      - name: fi-pogl-async-conn
+      - name: fi-pogl-async-xsuaa
+    provides:
+      - name: srv-api
+        properties:
+          srv-url: ${default-url}
+    properties:
+      AI_SERVICE_URL: ~{ml-api/ml-url}
+      S4_DESTINATION: S4Q-NON-PROD-100
+    parameters:
+      buildpack: nodejs_buildpack
+      instances: 1
+    build-parameters:
+      builder: npm-ci
+
+  # â”€â”€ ML SERVICE: Python FastAPI AI Prediction Service â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  - name: fi-pogl-async-ml
+    type: python
+    path: ml
+    provides:
+      - name: ml-api
+        properties:
+          ml-url: ${default-url}
+    requires:
+      - name: fi-pogl-async-dest
+      - name: fi-pogl-async-conn
+      - name: fi-pogl-async-xsuaa
+    properties:
+      S4_DESTINATION: S4Q-NON-PROD-100
+      LLM_MODEL_NAME: gpt-4.1
+      AI_HUB_RESOURCE_GROUP: default
+      AI_HUB_BASE_URL: https://api.ai.prod-ap11.ap-southeast-1.aws.ml.hana.ondemand.com/v2/inference/deployments/d0669a89f5cf5b0c
+      AI_HUB_CLIENT_ID: sb-43170e5a-6cc2-4f97-9dfd-9cd45460e233!b50667|xsuaa_std!b15301
+      AI_HUB_CLIENT_SECRET: f0cb5cc7-aad4-4eaa-b40c-21aad609f4d4$dQRUV2lEEu5DQOdpm0j6z_HR0-5G9hALlZIawBE5V2A=
+      AI_HUB_TOKEN_URL: https://ncs-non-prod-88kb6bnm.authentication.ap11.hana.ondemand.com/oauth/token
+    parameters:
+      buildpack: python_buildpack
+      memory: 512M
+      disk-quota: 1024M
+
+  # â”€â”€ APP ROUTER: Browser entry point, serves UI + proxies API calls â”€â”€â”€â”€â”€â”€
+  - name: fi-pogl-async-approuter
+    type: approuter.nodejs
+    path: async-app/router
+    requires:
+      - name: fi-pogl-async-repo-rt
+      - name: fi-pogl-async-dest
+      - name: fi-pogl-async-xsuaa
+      - name: srv-api
+        group: destinations
+        properties:
+          forwardAuthToken: true
+          name: srv-api
+          url: ~{srv-url}
+    parameters:
+      disk-quota: 256M
+      keep-existing-routes: true
+      memory: 256M
+
+  # â”€â”€ HTML5 CONTENT DEPLOYER: Pushes zipped Fiori app to HTML5 repo â”€â”€â”€â”€â”€â”€
+  - name: fi-pogl-async-app-content
+    type: com.sap.application.content
+    path: .
+    requires:
+      - name: fi-pogl-async-repo
+        parameters:
+          content-target: true
+    build-parameters:
+      build-result: resources
+      requires:
+        - artifacts:
+            - fipoglui5async.zip
+          name: fipoglui5async
+          target-path: resources/
+
+  # â”€â”€ HTML5 APP BUILD: Produces the zip artifact â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  - name: fipoglui5async
+    type: html5
+    path: async-app/pogl-ui
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm install
+        - npm run build:cf
+      supported-platforms: []
+
+  - name: fi-pogl-async-dest-content
+    type: com.sap.application.content
+    requires:
+      - name: fi-pogl-async-dest
+        parameters:
+          content-target: true
+      - name: fi-pogl-async-repo
+        parameters:
+          service-key-name: fi-pogl-async-repo-key
+      - name: fi-pogl-async-xsuaa
+        parameters:
+          service-key-name: fi-pogl-async-xsuaa-key
+    parameters:
+      content:
+        instance:
+          destinations:
+            - Name: fi_pogl_html5_repo_host
+              ServiceInstanceName: fi-pogl-async-repo
+              ServiceKeyName: fi-pogl-async-repo-key
+              sap.cloud.service: fipoglui5async
+            - Authentication: OAuth2UserTokenExchange
+              Name: fi_pogl_uaa
+              ServiceInstanceName: fi-pogl-async-xsuaa
+              ServiceKeyName: fi-pogl-async-xsuaa-key
+              sap.cloud.service: fipoglui5async
+          existing_destinations_policy: update
+    build-parameters:
+      no-source: true
+
+resources:
+
+  # â”€â”€ HTML5 REPO HOST: Stores the zipped Fiori app (write) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  - name: fi-pogl-async-repo
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-name: fi-pogl-async-repo
+      service-plan: app-host
+
+  # â”€â”€ HTML5 REPO RUNTIME: Approuter reads and serves the app (read) â”€â”€â”€â”€â”€â”€â”€
+  - name: fi-pogl-async-repo-rt
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-name: fi-pogl-async-repo-rt
+      service-plan: app-runtime
+
+  # â”€â”€ DESTINATION SERVICE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  - name: fi-pogl-async-dest
+    type: org.cloudfoundry.managed-service
+    requires:
+      - name: srv-api
+      - name: fi-pogl-async-xsuaa
+        parameters:
+          service-key-name: fi-pogl-async-xsuaa-key
+    parameters:
+      service: destination
+      service-name: fi-pogl-async-dest
+      service-plan: lite
+      config:
+        HTML5Runtime_enabled: true
+        version: 1.0.0
+        instance:
+          existing_destinations_policy: update
+          destinations:
+            - Name: ui5
+              Type: HTTP
+              URL: https://ui5.sap.com
+              Authentication: NoAuthentication
+              ProxyType: Internet
+            - Name: srv-api
+              Type: HTTP
+              URL: ~{srv-api/srv-url}
+              Authentication: NoAuthentication
+              ProxyType: Internet
+              HTML5.DynamicDestination: true
+              HTML5.ForwardAuthToken: true
+
+  - name: fi-pogl-async-conn
+    type: org.cloudfoundry.existing-service
+    parameters:
+      service: connectivity
+      service-plan: lite
+      service-name: shared-connectivity-dev
+
+  - name: fi-pogl-async-xsuaa
+    type: org.cloudfoundry.managed-service
+    parameters:
+      path: ./xs-security-async.json
+      service: xsuaa
+      service-plan: application
+
+parameters:
+  deploy_mode: html5-repo
+  enable-parallel-deployments: true
+
+build-parameters:
+  before-all:
+    - builder: custom
+      timeout: 20m
+      commands:
+        - npm ci
+        - npx cds build --production
+

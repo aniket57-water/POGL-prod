@@ -1,0 +1,133 @@
+/* POGL on top of singtel-ui5.css - same look as AR / AP / Day2 / Month end */
+
+/* page title with the red app icon */
+.stApp .stPageHead .stBrandIcon.sapUiIcon {
+    width: 2.25rem;
+    height: 2.25rem;
+    line-height: 2.25rem;
+    border-radius: 10px;
+}
+.stApp .stPageHead .stBrandIcon.sapUiIcon::before { line-height: 2.25rem; }
+.stApp .stPageHead .stPageTitle.sapMTitle {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #1B1B1F;
+}
+.stApp .stPageHead .stPageDesc.sapMText {
+    font-size: 0.8125rem;
+    color: #667085;
+}
+.stApp .sapFDynamicPageTitle,
+.stApp .sapFDynamicPageHeader {
+    background: #FFFFFF;
+}
+
+/* KPI tiles - frosted glass cards on a soft wash, like the KPI rows in the other apps */
+.stApp .stKpiGrid {
+    padding: 0.875rem;
+    border-radius: 20px;
+    background:
+        radial-gradient(40% 90% at 12% 30%, rgba(237, 28, 36, .14), transparent 70%),
+        radial-gradient(35% 90% at 55% 70%, rgba(255, 128, 92, .14), transparent 70%),
+        radial-gradient(35% 90% at 92% 40%, rgba(236, 72, 128, .10), transparent 70%),
+        #F4F4F5;
+}
+.stApp .stKpiGrid .sapMGT {
+    width: 100% !important;
+    border-radius: 16px !important;
+    background: rgba(255, 255, 255, .62) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, .9) !important;
+    box-shadow: 0 1px 2px rgba(22, 22, 26, .05), 0 8px 20px rgba(22, 22, 26, .07) !important;
+}
+.stApp .stKpiGrid .sapMGT:hover {
+    box-shadow: 0 2px 4px rgba(22, 22, 26, .06), 0 12px 28px rgba(22, 22, 26, .12) !important;
+}
+.stApp .stKpiGrid .sapMGTHdrTxt {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #4F5A6B;
+}
+.stApp .stKpiGrid .sapMNCValueScr,
+.stApp .stKpiGrid .sapMNCValue {
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+}
+/* numbers stay charcoal like the other apps, the small up / down arrow keeps the colour */
+.stApp .stKpiGrid .sapMNCValueScr,
+.stApp .stKpiGrid .sapMNCValue { color: #1B1B1F !important; }
+
+/* page title gets focus on load - no frame around the whole bar */
+.stApp .sapFDynamicPageTitle:focus,
+.stApp .sapFDynamicPageTitle:focus-visible,
+.stApp .sapFDynamicPageTitle .sapFDynamicPageTitleWrapper:focus {
+    outline: none !important;
+}
+.stApp .sapFDynamicPageTitle:focus::after,
+.stApp .sapFDynamicPageTitle:focus::before { border: none !important; }
+
+/* cards around the charts */
+.stApp .sapFCard {
+    border-radius: 16px;
+}
+
+/* ---- buttons: every state in Singtel colours (base theme turns hover / focus blue) ---- */
+.stApp .sapMBtnBase .sapMBtnInner.sapMBtnEmphasized,
+.stApp .sapMBtnBase:focus > .sapMBtnInner.sapMBtnEmphasized {
+    background: #ED1C24;
+    border-color: #ED1C24;
+    color: #FFFFFF;
+}
+.stApp .sapMBtnBase:hover > .sapMBtnInner.sapMBtnEmphasized,
+.stApp .sapMBtnBase .sapMBtnInner.sapMBtnEmphasized.sapMBtnActive {
+    background: #C8161D;
+    border-color: #C8161D;
+}
+.stApp .sapMBtnInner.sapMBtnEmphasized .sapMBtnContent,
+.stApp .sapMBtnInner.sapMBtnEmphasized .sapMBtnIcon { color: #FFFFFF; }
+.stApp .sapMBtnBase .sapMBtnInner.sapMBtnDefault,
+.stApp .sapMBtnBase .sapMBtnInner.sapMBtnGhost {
+    background: #FFFFFF;
+    border: 1px solid #E6E6E6;
+    color: #1B1B1F;
+}
+.stApp .sapMBtnBase:hover > .sapMBtnInner.sapMBtnDefault,
+.stApp .sapMBtnBase:hover > .sapMBtnInner.sapMBtnGhost {
+    background: #F2F2F4;
+    border-color: #D5D5DA;
+}
+.stApp .sapMBtnInner.sapMBtnDefault .sapMBtnIcon,
+.stApp .sapMBtnInner.sapMBtnGhost .sapMBtnIcon { color: #4F5A6B !important; }
+.stApp .sapMBtnInner.sapMBtnTransparent .sapMBtnIcon { color: #4F5A6B; }
+
+/* no double focus frame after a mouse click, one charcoal ring with the keyboard */
+.stApp .sapMBtnBase:focus > .sapMBtnInner { outline: none !important; }
+.stApp .sapMBtnBase:focus > .sapMBtnInner::before,
+.stApp .sapMBtnBase:focus > .sapMBtnInner::after { border: none !important; }
+.stApp .sapMBtnBase:focus-visible > .sapMBtnInner { outline: 2px solid #1B1B1F !important; outline-offset: 2px; }
+.stApp { --sapContent_FocusColor: #1B1B1F; }
+
+/* tabs: charcoal text, red line under the selected one */
+.stApp .sapMITBFilter .sapMITBText { color: #4F5A6B; font-weight: 600; }
+.stApp .sapMITBFilter.sapMITBSelected .sapMITBText { color: #1B1B1F; }
+
+/* table: amounts and codes in even-width digits */
+.stApp .sapMListTbl .sapMText,
+.stApp .sapMListTbl .sapMObjectNumber { font-variant-numeric: tabular-nums; }
+
+/* tabs: no frame after a mouse click */
+.stApp .sapMITBFilter:focus,
+.stApp .sapMITBFilter:focus .sapMITBFilterWrapper,
+.stApp .sapMITBFilter:focus .sapMITBTextContent { outline: none !important; }
+.stApp .sapMITBFilter:focus::after,
+.stApp .sapMITBFilter:focus .sapMITBFilterWrapper::after { border: none !important; }
+
+/* text buttons in the table toolbar (Download CSV) charcoal, not theme blue */
+.stApp .sapMBtnInner.sapMBtnTransparent .sapMBtnContent { color: #1B1B1F; }
+.stApp .sapMBtnInner.sapMBtnTransparent .sapMBtnIcon { color: #4F5A6B; }
+.stApp .sapMITBFilter:focus .sapMITBText::after { border: none !important; }
+.stApp .sapMBtnInner.sapMBtnDefault .sapMBtnContent,
+.stApp .sapMTB .sapMBtnInner.sapMBtnDefault .sapMBtnContent { color: #1B1B1F !important; }

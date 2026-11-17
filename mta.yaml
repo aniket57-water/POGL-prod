@@ -1,0 +1,212 @@
+_schema-version: 3.3.0
+ID: fi-pogl-v1
+description: PO Review CAP project with Fiori UI
+version: 1.0.4
+
+modules:
+
+  # ── BACKEND: CAP OData Service ──────────────────────────────────────────
+  - name: fi-pogl-srv
+    type: nodejs
+    path: gen/srv
+    requires:
+      - name: ml-api
+      - name: fi-pogl-dest
+      - name: fi-pogl-conn
+      - name: fi-pogl-xsuaa
+    provides:
+      - name: srv-api
+        properties:
+          srv-url: ${default-url}
+    properties:
+      AI_SERVICE_URL: ~{ml-api/ml-url}
+      S4_DESTINATION: S4Q-NON-PROD-100
+    parameters:
+      buildpack: nodejs_buildpack
+      instances: 1
+    build-parameters:
+      builder: npm-ci
+
+  # ── ML SERVICE: Python FastAPI AI Prediction Service ────────────────────
+  - name: fi-pogl-ml
+    type: python
+    path: ml
+    build-parameters:
+      ignore:
+        - ".venv/"
+        - "__pycache__/"
+    provides:
+      - name: ml-api
+        properties:
+          ml-url: ${default-url}
+    requires:
+      - name: fi-pogl-dest
+      - name: fi-pogl-conn
+      - name: fi-pogl-xsuaa
+    properties:
+      S4_DESTINATION: S4Q-NON-PROD-100
+    parameters:
+      buildpack: python_buildpack
+      memory: 512M
+      disk-quota: 1024M
+
+  # ── APP ROUTER: Browser entry point, serves UI + proxies API calls ──────
+  - name: fi-pogl-approuter
+    type: approuter.nodejs
+    path: app/router
+    requires:
+      - name: fi-pogl-repo-rt
+      - name: fi-pogl-dest
+      - name: fi-pogl-xsuaa
+      - name: srv-api
+        group: destinations
+        properties:
+          forwardAuthToken: true
+          name: srv-api
+          url: ~{srv-url}
+    parameters:
+      disk-quota: 256M
+      keep-existing-routes: true
+      memory: 256M
+
+  # ── HTML5 CONTENT DEPLOYER: Pushes zipped Fiori app to HTML5 repo ──────
+  - name: fi-pogl-app-content
+    type: com.sap.application.content
+    path: .
+    requires:
+      - name: fi-pogl-repo
+        parameters:
+          content-target: true
+    build-parameters:
+      build-result: resources
+      requires:
+        - artifacts:
+            - fipoglui5.zip
+          name: fipoglui5
+          target-path: resources/
+
+  # ── HTML5 APP BUILD: Produces the zip artifact ──────────────────────────
+  - name: fipoglui5
+    type: html5
+    path: app/pogl-ui
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm install
+        - npm run build:cf
+      supported-platforms: []
+
+  - name: fi-pogl-dest-content
+    type: com.sap.application.content
+    requires:
+      - name: fi-pogl-dest
+        parameters:
+          content-target: true
+      - name: fi-pogl-repo
+        parameters:
+          service-key-name: fi-pogl-repo-key
+      - name: fi-pogl-xsuaa
+        parameters:
+          service-key-name: fi-pogl-xsuaa-key
+    parameters:
+      content:
+        instance:
+          destinations:
+            - Name: fi_pogl_html5_repo_host
+              ServiceInstanceName: fi-pogl-repo
+              ServiceKeyName: fi-pogl-repo-key
+              sap.cloud.service: fipoglui5
+            - Authentication: OAuth2UserTokenExchange
+              Name: fi_pogl_uaa
+              ServiceInstanceName: fi-pogl-xsuaa
+              ServiceKeyName: fi-pogl-xsuaa-key
+              sap.cloud.service: fipoglui5
+          existing_destinations_policy: update
+    build-parameters:
+      no-source: true
+
+resources:
+
+  # ── HTML5 REPO HOST: Stores the zipped Fiori app (write) ────────────────
+  - name: fi-pogl-repo
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-name: fi-pogl-repo
+      service-plan: app-host
+
+  # ── HTML5 REPO RUNTIME: Approuter reads and serves the app (read) ───────
+  - name: fi-pogl-repo-rt
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-name: fi-pogl-repo-rt
+      service-plan: app-runtime
+
+  # ── DESTINATION SERVICE ─────────────────────────────────────────────────
+  - name: fi-pogl-dest
+    type: org.cloudfoundry.managed-service
+    requires:
+      - name: srv-api
+      - name: fi-pogl-xsuaa
+        parameters:
+          service-key-name: fi-pogl-xsuaa-key
+    parameters:
+      service: destination
+      service-name: fi-pogl-dest
+      service-plan: lite
+      config:
+        HTML5Runtime_enabled: true
+        version: 1.0.0
+        # destinations are only created from init_data (same as AR); under "instance" they were ignored
+        init_data:
+          instance:
+            existing_destinations_policy: update
+            destinations:
+              - Name: ui5
+                Type: HTTP
+                URL: https://ui5.sap.com
+                Authentication: NoAuthentication
+                ProxyType: Internet
+              - Name: srv-api
+                Type: HTTP
+                URL: ~{srv-api/srv-url}
+                Authentication: NoAuthentication
+                ProxyType: Internet
+                HTML5.DynamicDestination: true
+                HTML5.ForwardAuthToken: true
+              # own name for Work Zone - "srv-api" is used by other apps in the subaccount too
+              - Name: fi-pogl-srv-api
+                Type: HTTP
+                URL: ~{srv-api/srv-url}
+                Authentication: NoAuthentication
+                ProxyType: Internet
+                HTML5.DynamicDestination: true
+                HTML5.ForwardAuthToken: true
+
+  - name: fi-pogl-conn
+    type: org.cloudfoundry.existing-service
+    parameters:
+      service: connectivity
+      service-plan: lite
+      service-name: shared-connectivity-dev
+
+  - name: fi-pogl-xsuaa
+    type: org.cloudfoundry.managed-service
+    parameters:
+      path: ./xs-security.json
+      service: xsuaa
+      service-plan: application
+
+parameters:
+  deploy_mode: html5-repo
+  enable-parallel-deployments: true
+
+build-parameters:
+  before-all:
+    - builder: custom
+      timeout: 20m
+      commands:
+        - npm ci
+        - npx cds build --production

@@ -1,0 +1,50 @@
+{
+ "meta": {
+  "creator": "cds-dk 9.9.6"
+ },
+ "$version": "2.0",
+ "definitions": {
+  "ZFI_CDSC_PROJ_MAR_CCFY_CDS": {
+   "kind": "service",
+   "@cds.external": true,
+   "@m.IsDefaultEntityContainer": "true"
+  },
+  "ZFI_CDSC_PROJ_MAR_CCFY_CDS.ZFI_CDSC_PROJ_MAR_CCFY": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "elements": {
+    "CompanyCode": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true
+    },
+    "CompanyCodeCurrency": {
+     "type": "cds.String",
+     "length": 5
+    },
+    "ChartOfAccounts": {
+     "type": "cds.String",
+     "length": 4
+    },
+    "CompanyCodeName": {
+     "type": "cds.String",
+     "length": 25
+    },
+    "FiscalYearVariant": {
+     "type": "cds.String",
+     "length": 2
+    },
+    "FiscalYearVariantName": {
+     "type": "cds.String",
+     "length": 30
+    },
+    "FiscalYearStartMonth": {
+     "type": "cds.String",
+     "length": 2
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,18 @@
+﻿{
+  "xsappname": "fi-pogl-async",
+  "tenant-mode": "dedicated",
+  "description": "Security profile of called application",
+  "scopes": [],
+  "role-templates": [],
+  "attributes": [],
+  "oauth2-configuration": {
+    "grant-types": [
+      "authorization_code",
+      "client_credentials",
+      "password",
+      "urn:ietf:params:oauth:grant-type:jwt-bearer"
+    ]
+  },
+  "authorities-inheritance": false
+}
+

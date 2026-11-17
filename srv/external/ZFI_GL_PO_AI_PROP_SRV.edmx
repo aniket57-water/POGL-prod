@@ -1,0 +1,56 @@
+  <?xml version="1.0" encoding="utf-8" ?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+<edmx:DataServices m:DataServiceVersion="2.0">
+<Schema Namespace="ZFI_GL_PO_AI_PROP_SRV" xml:lang="en" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+<EntityType Name="POGLBulkUpdate" sap:content-version="1">
+<Key>
+  <PropertyRef Name="RequestId" />
+  </Key>
+  <Property Name="RequestId" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" />
+  <NavigationProperty Name="items" Relationship="ZFI_GL_PO_AI_PROP_SRV.BulkUpdate_Items" FromRole="FromRole_BulkUpdate_Items" ToRole="ToRole_BulkUpdate_Items" />
+  </EntityType>
+<EntityType Name="POGLBulkItem" sap:content-version="1">
+<Key>
+  <PropertyRef Name="ZRUNDATE" />
+  <PropertyRef Name="BUKRS" />
+  <PropertyRef Name="EBELN" />
+  <PropertyRef Name="EBELP" />
+  </Key>
+  <Property Name="ZRUNDATE" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" />
+  <Property Name="BUKRS" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" />
+  <Property Name="EBELN" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" />
+  <Property Name="EBELP" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" />
+  <Property Name="EKORG" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" />
+  <Property Name="TXZ01" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" />
+  <Property Name="ZPROJ_TYPE" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" />
+  <Property Name="ZOWNERSHIP" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" />
+  <Property Name="ZLT_KEYWORD" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" />
+  <Property Name="ZAPPLICATION" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" />
+  <Property Name="ZLICENCE_TYPE" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" />
+  <Property Name="ZPO_CURR" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" />
+  <Property Name="ZPO_VALUE" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" />
+  <Property Name="ZWBS_ELEMENT" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" />
+  <Property Name="ZGL_ACCT" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" />
+  <Property Name="ZPROP_GL_ACCT" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" />
+  <Property Name="ZCREDATE" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" />
+  <Property Name="ZCHGDATE" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" />
+  <Property Name="ZRUNTIME" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" />
+  </EntityType>
+<Association Name="BulkUpdate_Items" sap:content-version="1">
+  <End Type="ZFI_GL_PO_AI_PROP_SRV.POGLBulkUpdate" Multiplicity="1" Role="FromRole_BulkUpdate_Items" />
+  <End Type="ZFI_GL_PO_AI_PROP_SRV.POGLBulkItem" Multiplicity="*" Role="ToRole_BulkUpdate_Items" />
+  </Association>
+<EntityContainer Name="ZFI_GL_PO_AI_PROP_SRV_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx">
+  <EntitySet Name="POGLBulkUpdateSet" EntityType="ZFI_GL_PO_AI_PROP_SRV.POGLBulkUpdate" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1" />
+  <EntitySet Name="POGLBulkItemSet" EntityType="ZFI_GL_PO_AI_PROP_SRV.POGLBulkItem" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1" />
+<AssociationSet Name="BulkUpdate_Items_AssocSet" Association="ZFI_GL_PO_AI_PROP_SRV.BulkUpdate_Items" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+  <End EntitySet="POGLBulkUpdateSet" Role="FromRole_BulkUpdate_Items" />
+  <End EntitySet="POGLBulkItemSet" Role="ToRole_BulkUpdate_Items" />
+  </AssociationSet>
+  </EntityContainer>
+  <Annotation Term="Core.SchemaVersion" String="1.0.0" xmlns="http://docs.oasis-open.org/odata/ns/edm" />
+  <atom:link rel="self" href="/sap/opu/odata/sap/ZFI_GL_PO_AI_PROP_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom" />
+  <atom:link rel="latest-version" href="/sap/opu/odata/sap/ZFI_GL_PO_AI_PROP_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom" />
+  </Schema>
+  </edmx:DataServices>
+  </edmx:Edmx>
