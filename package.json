@@ -43,13 +43,13 @@
         "csrfInBatch": true,
         "[hybrid]": {
           "credentials": {
-            "destination": "S4Q-NON-PROD-100",
+            "destination": "S4P-PROD-100",
             "path": "/sap/opu/odata/sap/ZFI_CDSC_OPEN_PO_AI_PROP_CDS"
           }
         },
         "[production]": {
           "credentials": {
-            "destination": "S4Q-NON-PROD-100",
+            "destination": "S4P-PROD-100",
             "path": "/sap/opu/odata/sap/ZFI_CDSC_OPEN_PO_AI_PROP_CDS"
           }
         }
@@ -61,13 +61,13 @@
         "csrfInBatch": true,
         "[hybrid]": {
           "credentials": {
-            "destination": "S4Q-NON-PROD-100",
+            "destination": "S4P-PROD-100",
             "path": "/sap/opu/odata/sap/ZFI_GL_PO_AI_PROP_SRV"
           }
         },
         "[production]": {
           "credentials": {
-            "destination": "S4Q-NON-PROD-100",
+            "destination": "S4P-PROD-100",
             "path": "/sap/opu/odata/sap/ZFI_GL_PO_AI_PROP_SRV"
           }
         }
@@ -76,7 +76,7 @@
         "kind": "odata-v2",
         "model": "srv/external/ZFI_CDSC_PROJ_MAR_CCFY_CDS",
         "credentials": {
-          "destination": "S4Q-NON-PROD-100",
+          "destination": "S4P-PROD-100",
           "path": "/sap/opu/odata/sap/ZFI_CDSC_PROJ_MAR_CCFY_CDS"
         }
       }

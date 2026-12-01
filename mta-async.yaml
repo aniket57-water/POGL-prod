@@ -20,7 +20,7 @@ modules:
           srv-url: ${default-url}
     properties:
       AI_SERVICE_URL: ~{ml-api/ml-url}
-      S4_DESTINATION: S4Q-NON-PROD-100
+      S4_DESTINATION: S4P-PROD-100
     parameters:
       buildpack: nodejs_buildpack
       instances: 1
@@ -40,7 +40,7 @@ modules:
       - name: fi-pogl-async-conn
       - name: fi-pogl-async-xsuaa
     properties:
-      S4_DESTINATION: S4Q-NON-PROD-100
+      S4_DESTINATION: S4P-PROD-100
       LLM_MODEL_NAME: gpt-4.1
       AI_HUB_RESOURCE_GROUP: default
       AI_HUB_BASE_URL: https://api.ai.prod-ap11.ap-southeast-1.aws.ml.hana.ondemand.com/v2/inference/deployments/d0669a89f5cf5b0c

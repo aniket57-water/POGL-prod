@@ -1,7 +1,7 @@
 _schema-version: 3.3.0
 ID: fi-pogl-v1
 description: PO Review CAP project with Fiori UI
-version: 1.0.4
+version: 1.0.6
 
 modules:
 
@@ -20,7 +20,7 @@ modules:
           srv-url: ${default-url}
     properties:
       AI_SERVICE_URL: ~{ml-api/ml-url}
-      S4_DESTINATION: S4Q-NON-PROD-100
+      S4_DESTINATION: S4P-PROD-100
     parameters:
       buildpack: nodejs_buildpack
       instances: 1
@@ -44,7 +44,12 @@ modules:
       - name: fi-pogl-conn
       - name: fi-pogl-xsuaa
     properties:
-      S4_DESTINATION: S4Q-NON-PROD-100
+      S4_DESTINATION: S4P-PROD-100
+      AI_HUB_DESTINATION: SAP_GEN_AI_HUB
+      AI_DEPLOYMENT_ID: d4fa49b76d174a33
+      AI_HUB_RESOURCE_GROUP: RG-NCS-PRD
+      LLM_MODEL_DEPLOYMENT_NAME: gpt-4-llm-prd
+      AI_HUB_API_VERSION: 2024-10-21
     parameters:
       buildpack: python_buildpack
       memory: 512M

@@ -5,10 +5,12 @@ import requests
 
 from destination_client import call_destination
 
-AI_HUB_DESTINATION = "SAP_GEN_AI_HUB"
+AI_HUB_DESTINATION = os.getenv("AI_HUB_DESTINATION", "aicore")
 AI_HUB_API_VERSION = os.getenv("AI_HUB_API_VERSION", "2024-10-21")
-AI_HUB_RESOURCE_GROUP = os.getenv("AI_HUB_RESOURCE_GROUP", "default")
-MODEL_NAME = os.getenv("LLM_MODEL_NAME", "gpt-4.1")
+AI_HUB_RESOURCE_GROUP = os.getenv("AI_HUB_RESOURCE_GROUP", "RG-NCS-PRD")
+MODEL_NAME = os.getenv("LLM_MODEL_DEPLOYMENT_NAME", "gpt-4-llm-prd")
+AI_DEPLOYMENT_ID = os.getenv("AI_DEPLOYMENT_ID")
+AI_HUB_PATH = (f"/v2/inference/deployments/{AI_DEPLOYMENT_ID}" if AI_DEPLOYMENT_ID else "") + "/chat/completions"
 
 MAX_RETRIES = 3
 RETRY_DELAY_S = 2.0
@@ -47,7 +49,7 @@ async def call_sap_llm(system_prompt: str, user_prompt: str, max_tokens: int = 2
             response = await asyncio.to_thread(
                 call_destination,
                 destination_name=AI_HUB_DESTINATION,
-                path="/chat/completions",
+                path=AI_HUB_PATH,
                 method="POST",
                 params={"api-version": AI_HUB_API_VERSION},
                 json_body=payload,
