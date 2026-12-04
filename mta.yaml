@@ -49,7 +49,7 @@ modules:
       AI_DEPLOYMENT_ID: d4fa49b76d174a33
       AI_HUB_RESOURCE_GROUP: RG-NCS-PRD
       LLM_MODEL_DEPLOYMENT_NAME: gpt-4-llm-prd
-      AI_HUB_API_VERSION: 2024-10-21
+      AI_HUB_API_VERSION: "2024-10-21"
     parameters:
       buildpack: python_buildpack
       memory: 512M

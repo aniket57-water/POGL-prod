@@ -75,6 +75,7 @@
                                     <NumericContent 
                                         value="{viewModel>/total}" 
                                         valueColor="Neutral" 
+                                        truncateValueTo="8"
                                         withMargin="false" />
                                 </TileContent>
                             </GenericTile>
